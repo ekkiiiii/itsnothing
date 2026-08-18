@@ -24,7 +24,7 @@
 {{ with .File }}
   {{ $pageCss := printf "/css/pages/%s.css" .ContentBaseName }}
   {{ if fileExists (printf "static%s" $pageCss) }}
-    <link rel="stylesheet" href="{{ $pageCss | relURL }}">
+    <link rel="stylesheet" href="{{ $pageCss | relURL }}?v=20260818-6">
   {{ end }}
 {{ end }}
 <!-- Optional override (legacy); prefer pages/{slug}.css -->

@@ -2,19 +2,32 @@
 title: "Portfolio"
 date: 2026-03-09
 author: "Jan-Erik"
+description: "Jan-Erik Bähr is a software developer focused on React, TypeScript, Node.js, C#, Unity, architecture, and testing."
+aliases:
+  - /about-me/
 ---
 
-I like to build things. What I enjoy most is the practical side of development: writing code, building prototypes, and taking an idea into the real world to see what works (and what doesn't). 
-
-Having spent over 8 years in small, self-organized teams, I'm used to handling the structural side as well. I like thinking about how systems are wired together and how teams can work with them day to day. My current focus lies in C# (Unity/Desktop) and the modern web stack (React/TypeScript).
+{{< portfolio-hero >}}
 
 ---
 
-## Current Projects
+## Featured Projects
 
 ### matchpicks.de (React / TypeScript)
 
-A full-stack web platform for picking games for minor and amateur sports leagues. Built from the ground up, covering everything from the initial system architecture and state management to deployment.
+A full-stack learning project for picking games in minor and amateur sports leagues. I built it end to end, from the initial data model and application architecture to the React client, backend services, sports-data ingestion, and deployment.
+
+Matchpicks is currently used by a small group of friends. It works end to end, and the public demo uses an isolated sandbox so visitors can explore the product without creating an account. I am considering a broader rollout to minor and amateur leagues later; for now, the project is primarily a place to learn, ship, and document technical decisions.
+
+{{< portfolio-facts label="Matchpicks project facts" >}}
+**Role:** Solo developer
+
+**Stack:** React, TypeScript, Node.js, PostgreSQL
+
+**Focus:** Multi-league workflows, data ingestion, standings, admin tooling
+
+**Source:** Private repository; public demo and technical write-ups
+{{< /portfolio-facts >}}
 
 [Visit matchpicks.de](https://matchpicks.de)
 
@@ -26,7 +39,20 @@ A full-stack web platform for picking games for minor and amateur sports leagues
 {{< /article-series >}}
 
 ### Video Store Manager (Unity / C#)
-Personal Unity project: a small management simulation about running a VHS rental shop, built as a playground for architecture and automated testing rather than a shipped product.
+Personal Unity project: a small management simulation about running a VHS rental shop. It is a playground for architecture and automated testing rather than a shipped product.
+
+{{< portfolio-facts label="Video Store Manager project facts" >}}
+**Role:** Solo developer
+
+**Focus:** Testable simulation logic and Unity presentation
+
+**Status:** Active local project; demo video in progress
+{{< /portfolio-facts >}}
+
+{{< screenshot-gallery title="Video Store Manager Screenshot Gallery" src1="/img/video-store-manager-01-living-store-simulation.png" caption1="Living store simulation: Customers, employees, time, and store systems running together." src2="/img/video-store-manager-02-employees-specialize.png" caption2="Employees specialize: Staff split work between customer-facing service and stock handling." src3="/img/video-store-manager-04-stock-handling-from-storage.png" caption3="Stock handling from storage: An employee retrieves titles from storage as part of the store workflow." src4="/img/video-store-manager-06-inventory-and-market-catalog.png" caption4="Inventory and market: The catalogue UI supports browsing, purchasing, and managing movie titles." src5="/img/video-store-manager-06-store-operations-30-days.png" caption5="Store operations over 30 days: Traffic, rentals, rented-out titles, and overdue returns across the run." src6="/img/video-store-manager-07-customer-analytics-30-days.png" caption6="Customer analytics: Happiness, wait time, loyalty, and returning customers over time." src7="/img/video-store-manager-08-employee-workload-30-days.png" caption7="Employee workload: Idle time versus working time across the simulation." src8="/img/video-store-manager-09-research-timeline-30-days.png" caption8="Research timeline: Discovered traits and research events by day." >}}
+
+{{< article-series series="video-store-manager" >}}
+{{< /article-series >}}
 
 {{< tech-insight >}}
 **Technical overview**
@@ -37,54 +63,57 @@ The codebase separates simulation logic from presentation so economy, staffing, 
 
 ## Professional Journey
 
-### Enterprise XR & Interface Engineering
-**2022 – 2024**
-Developing industrial monitoring applications and XR systems (VR/AR) in a consulting environment.
+### Technology & Strategy (T&S Engineering GmbH): Enterprise XR & Interface Engineering
+**11/2022 – 09/2024**
+Software development for industrial monitoring applications and XR systems (VR/AR) in a consulting environment.
 
 {{< tech-insight >}}
 **Architecture & Refactor**
 Helped redesign a complex VR scene-editing platform from the ground up. That work pushed me toward writing more pure C#/.NET and toward an architecture that stayed as independent from MonoBehaviour as possible, with the goal of improving SOLID compliance and keeping the code easier to test and reason about.
 {{< /tech-insight >}}
 
-### Indie Games & Web Tools (Gentleforge)
-**2021 – 2022**
-Programming and game design for commercial releases and internal tools.
+### Indie Games & Web Tools (Gentleforge GmbH)
+**01/2021 – 07/2022**
+Software development, game design, and prototyping for commercial releases and internal tools.
 
-* **Fairyfail (Steam):** Gameplay systems and UI components.
-* **Editor Backend:** Designed and built a level editor backend using Node.js for content management.
+* **Fairyfail (Steam):** Core gameplay systems, UI components, and custom editor tooling.
+* **Editor backend:** Designed and built a RESTful Node.js backend for level serialization, content management, and cloud storage.
+* **Prototyping:** Built motion-driven gamification prototypes with the Nuitrack SDK and interactive health-education quiz applications in Angular.
 
 {{< youtube 1cjGxvTlWjE >}}
+
+### Frontend Development (MYNXG Services GmbH)
+**01/2019 – 12/2019**
+Designed and developed a cross-platform IoT codebase using Nx monorepos for Angular web and NativeScript mobile applications.
 ---
 
 ## Background & Interactive Roots
 
-### Escape Room Logic (GG Productions / Portalstation)
+### Escape Room Logic (GG Productions GmbH / Portalstation)
 **2017 – 2020**
-Designed and built the technical infrastructure for interactive logic puzzles in Düsseldorf.
+Technical lead and programmer for the technical infrastructure behind interactive logic puzzles and escape rooms in Düsseldorf.
 
 {{< tech-insight >}}
 **Embedded Logic**
-Programmed the software for microcontroller-based puzzle components (Arduino). Developed a central session management system to coordinate sensors and actuators across the room.
+Programmed C++ firmware for Arduino, ESP32, and AVR-based puzzle components. Developed a central Unity/.NET session-management system with Modbus hardware control and RTSP video monitoring to coordinate sensors and actuators across the room.
 {{< /tech-insight >}}
+
+### Education
+**2012 – 2017**
+B.Sc. in Media and Communication Computer Science, Rhine-Waal University. Final grade: 1.9.
 
 ---
 
-## Game Jams & Side Projects
+## Game Development Archive
 
-### Shiba Rush (Side Project)
-{{< youtube GOiULWwWgfg >}}
-Personal project focused on coding and design. [Read the post-mortem here.](/post/shiba-rush-post-mortem/)
+The projects below are a compact archive of game-development and game-jam work. They show how I approach collaboration, scope, design iteration, and interactive systems; the featured projects above are the best overview of my current software-development focus.
 
-### Deeper Learning (Ludum Dare 2021)
-![Deeper Learning Gif](/img/deeperlearning.gif#center)
-A collectible book game built in three days. An experiment in scope management and complex logic under time pressure. 
+### Selected prototypes
 
-### Was War Es Einmal (2021)
-![Was War Es Einmal Gif](/img/waswareseinmal.gif#center)
-Developed for Manasoup Game Jam (2 days). Focused on a tight scope and mobile compatibility.
+* **Shiba Rush:** Unity 2D prototype built with a former Gentleforge collaborator. I handled the programming and technical iteration. [Read the post-mortem](/post/shiba-rush-post-mortem/) or [watch the prototype clip](https://www.youtube.com/watch?v=GOiULWwWgfg).
+* **Deeper Learning:** A collectible book game built in three days for Ludum Dare, focused on scope management and complex logic under time pressure. [Play or download it](https://whoisnoahgames.itch.io/deeper-learning).
+* **Was War Es Einmal:** A two-day Manasoup Game Jam project focused on a tight scope and mobile compatibility. [Play or download it](https://gentleforge.itch.io/was-war-es-einmal).
+* **More game-jam work:** Earlier experiments and longer-running projects are collected at [mildlyentertaining.games](https://mildlyentertaining.games).
 
-### Mildly Entertaining Games & Archive
-A collection of earlier game jam experiments and long-term projects like *The Side Effects of Life in Space* can be found at [mildlyentertaining.games](https://mildlyentertaining.games).
-
-![Mildly Entertaining Games Collage](/img/mildlyentertaininggames_collage_bg_color.png#center)
+![Mildly Entertaining Games archive collage](/img/mildlyentertaininggames_collage_bg_color.png#center)
 

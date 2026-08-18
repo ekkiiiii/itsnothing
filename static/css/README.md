@@ -17,7 +17,6 @@ Loaded automatically when `static/css/pages/{slug}.css` exists and the page slug
 | File | Scope class | Content |
 |------|-------------|---------|
 | `portfolio.css` | `.post--portfolio` | Portfolio headings, details, `#center` images |
-| `about-me.css` | `.post--about-me` | Portrait image sizing |
 | `matchpicks-platform-overview.css` | `.post--matchpicks-platform-overview` | Numbered list styling |
 
 Add a new page stylesheet:

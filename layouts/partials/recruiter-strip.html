@@ -2,7 +2,7 @@
 {{ if $p }}
 {{ $floating := false }}
 {{ with .File }}
-  {{ $floating = or (eq .ContentBaseName "portfolio") (eq .ContentBaseName "about-me") }}
+  {{ $floating = eq .ContentBaseName "portfolio" }}
 {{ end }}
 <aside
   class="recruiter-strip{{ if $floating }} recruiter-strip--floating{{ end }}"

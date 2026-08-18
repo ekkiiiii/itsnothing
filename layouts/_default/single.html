@@ -68,8 +68,9 @@
     {{- end -}}
   </div>
 
-  {{ if or (eq .File.ContentBaseName "portfolio") (eq .File.ContentBaseName "about-me") }}
+  {{ if eq .File.ContentBaseName "portfolio" }}
   {{ partial "recruiter-strip.html" . }}
+  <script src="{{ "js/portfolio-tabs.js" | relURL }}" defer></script>
   {{ end }}
 
   {{ partial "article-series-box.html" . }}

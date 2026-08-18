@@ -1,0 +1,4 @@
+{{ $label := .Get "label" | default "Project facts" }}
+<div class="portfolio-project-facts" aria-label="{{ $label }}">
+  {{ .Inner | markdownify }}
+</div>

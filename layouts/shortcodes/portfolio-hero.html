@@ -1,0 +1,84 @@
+{{ $m := .Page.Site.Params.matchpicks }}
+{{ $c := .Page.Site.Params.contact }}
+{{ $isGerman := eq .Page.Language.Lang "de" }}
+{{ $eyebrow := "" }}
+{{ $summary := "" }}
+{{ $personal := "" }}
+{{ $focusLabel := "" }}
+{{ $focusText := "" }}
+{{ $demoLabel := "" }}
+{{ $emailLabel := "" }}
+{{ $featuredLabel := "" }}
+{{ $journeyLabel := "" }}
+{{ $archiveLabel := "" }}
+{{ $featuredId := "featured-projects" }}
+{{ $journeyId := "professional-journey" }}
+{{ $archiveId := "game-development-archive" }}
+
+{{ if $isGerman }}
+  {{ $eyebrow = "Softwareentwickler · React / TypeScript · C# / Unity" }}
+  {{ $summary = "Ich bin Anwendungsentwickler mit Schwerpunkt auf C# und TypeScript. Mein Fokus liegt auf modernen Web-Plattformen mit React, Node.js und PostgreSQL sowie auf interaktiven 3D- und XR-Anwendungen in Unity." }}
+  {{ $personal = "Mir ist wichtig, dass Software am Ende gerne und intuitiv genutzt wird. Technisch achte ich auf saubere Strukturen, arbeite mich schnell in neue Themen ein und setze Anforderungen direkt im Code um. Mehrjährige Erfahrung in kleinen, selbstorganisierten Teams hat dabei meinen Blick für Architektur, Tests und gute Arbeitsabläufe geprägt." }}
+  {{ $focusLabel = "Aktueller Fokus" }}
+  {{ $focusText = "React, TypeScript, Node.js, PostgreSQL, C#, Unity, Architektur und Tests" }}
+  {{ $demoLabel = $m.demoLabel | default "Matchpicks-Demo ausprobieren" }}
+  {{ $emailLabel = "E-Mail schreiben" }}
+  {{ $featuredLabel = "Aktuelle Projekte" }}
+  {{ $journeyLabel = "Beruflicher Weg" }}
+  {{ $archiveLabel = "Game-Archiv" }}
+  {{ $featuredId = "aktuelle-projekte" }}
+  {{ $journeyId = "beruflicher-weg" }}
+  {{ $archiveId = "game-jams-side-projects" }}
+{{ else }}
+  {{ $eyebrow = "Software developer · React / TypeScript · C# / Unity" }}
+  {{ $summary = "I am a software developer with a focus on C# and TypeScript. I work mainly on modern web platforms with React, Node.js, and PostgreSQL, as well as interactive 3D and XR applications in Unity." }}
+  {{ $personal = "I care about software being intuitive and pleasant to use. Technically, I value clean structures, get up to speed quickly in new areas, and turn requirements into code. Several years in small, self-organized teams have shaped how I think about architecture, testing, and practical ways of working." }}
+  {{ $focusLabel = "Current focus" }}
+  {{ $focusText = "React, TypeScript, Node.js, PostgreSQL, C#, Unity, architecture, and testing" }}
+  {{ $demoLabel = $m.demoLabel | default "Try the Matchpicks demo" }}
+  {{ $emailLabel = "Email me" }}
+  {{ $featuredLabel = "Featured projects" }}
+  {{ $journeyLabel = "Professional journey" }}
+  {{ $archiveLabel = "Game archive" }}
+{{ end }}
+
+<section class="portfolio-hero" aria-labelledby="portfolio-hero-title">
+  <div class="portfolio-hero__identity">
+    <div class="portfolio-hero__portrait">
+      <img src="{{ "img/sideprofile_new.jpg" | relURL }}" alt="{{ if $isGerman }}Porträt von Jan-Erik Bähr{{ else }}Portrait of Jan-Erik Bähr{{ end }}" width="132" height="132" loading="eager" decoding="async">
+    </div>
+    <div class="portfolio-hero__identity-copy">
+      <p class="portfolio-hero__eyebrow">{{ $eyebrow }}</p>
+      <h2 id="portfolio-hero-title">Jan-Erik Bähr</h2>
+    </div>
+  </div>
+  <div class="portfolio-hero__content">
+    <p class="portfolio-hero__summary">{{ $summary }}</p>
+    <p class="portfolio-hero__personal">{{ $personal }}</p>
+    <div class="portfolio-hero__facts" aria-label="{{ $focusLabel }}">
+      <span><strong>{{ $focusLabel }}</strong> {{ $focusText }}</span>
+    </div>
+  </div>
+  <div class="portfolio-hero__actions" aria-label="{{ if $isGerman }}Portfolio-Aktionen{{ else }}Portfolio actions{{ end }}">
+    {{ with $m.demoLaunchUrl }}
+    <a class="portfolio-button portfolio-button--primary" href="{{ . }}" rel="noopener" referrerpolicy="origin">
+      {{ $demoLabel }}
+    </a>
+    {{ end }}
+    {{ with $c.emailEncoded }}
+    <button
+      type="button"
+      class="portfolio-button portfolio-button--secondary recruiter-strip__email"
+      data-email-encoded="{{ . }}"
+    >{{ $emailLabel }}</button>
+    {{ end }}
+    {{ with $c.linkedin }}
+    <a class="portfolio-button portfolio-button--secondary" href="{{ . }}" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+    {{ end }}
+  </div>
+</section>
+<nav class="portfolio-tabs" role="tablist" aria-label="{{ if $isGerman }}Portfolio-Bereiche{{ else }}Portfolio sections{{ end }}">
+  <button class="portfolio-tabs__tab" type="button" role="tab" id="portfolio-tab-featured" aria-controls="portfolio-panel-featured" aria-selected="true" tabindex="0" data-portfolio-section="{{ $featuredId }}">{{ $featuredLabel }}</button>
+  <button class="portfolio-tabs__tab" type="button" role="tab" id="portfolio-tab-journey" aria-controls="portfolio-panel-journey" aria-selected="false" tabindex="-1" data-portfolio-section="{{ $journeyId }}">{{ $journeyLabel }}</button>
+  <button class="portfolio-tabs__tab" type="button" role="tab" id="portfolio-tab-archive" aria-controls="portfolio-panel-archive" aria-selected="false" tabindex="-1" data-portfolio-section="{{ $archiveId }}">{{ $archiveLabel }}</button>
+</nav>

@@ -2,11 +2,11 @@
 title: "Portfolio"
 date: 2026-03-09
 author: "Jan-Erik"
+aliases:
+  - /about-me/
 ---
 
-Ich baue gerne Dinge. Am meisten Spaß macht mir dabei der praktische Teil der Entwicklung: Code schreiben, Prototypen bauen und eine Idee in die Realität umsetzen, um zu sehen, was funktioniert (und was nicht). 
-
-Da ich die letzten 8+ Jahre überwiegend in kleinen, selbstorganisierten Teams gearbeitet habe, bin ich es gewohnt, auch die strukturelle Seite zu übernehmen. Ich mag es, darüber nachzudenken, wie Systeme „verkabelt“ sind und wie Teams im Alltag damit arbeiten können. Aktuell liegt mein Fokus auf C# (Unity/Desktop) und dem modernen Web-Stack (React/TypeScript).
+{{< portfolio-hero >}}
 
 ---
 
@@ -14,7 +14,7 @@ Da ich die letzten 8+ Jahre überwiegend in kleinen, selbstorganisierten Teams g
 
 ### matchpicks.de (React / TypeScript)
 
-Eine Fullstack-Webplattform für die Spieltags-Auswahl in kleineren Sport- und Amateurligen. Von Grund auf eigenständig entwickelt, von der initialen Systemarchitektur über das State-Management bis hin zum Deployment.
+matchpicks.de ist eine Fullstack-Webplattform zum Tippen von Sportergebnissen für kleinere Sport- und Amateurligen. Von Grund auf eigenständig entwickelt, von der initialen Systemarchitektur über das State-Management bis hin zum Deployment.
 
 [Besuche matchpicks.de](https://matchpicks.de)
 
@@ -28,6 +28,11 @@ Eine Fullstack-Webplattform für die Spieltags-Auswahl in kleineren Sport- und A
 ### Video Store Manager (Unity / C#)
 Persönliches Unity-Projekt: eine kleine Management-Simulation rund um einen VHS-Videoverleih, vor allem ein Spielplatz für Architektur und automatisierte Tests, kein kommerzielles Release.
 
+{{< screenshot-gallery title="Video Store Manager Screenshot-Galerie" src1="/img/video-store-manager-01-living-store-simulation.png" caption1="Laufende Ladensimulation: Kunden, Mitarbeiter, Zeit und Ladensysteme laufen zusammen." src2="/img/video-store-manager-02-employees-specialize.png" caption2="Spezialisierte Mitarbeiter: Das Personal teilt Kundenservice und Warenlagerung auf." src3="/img/video-store-manager-04-stock-handling-from-storage.png" caption3="Waren aus dem Lager: Ein Mitarbeiter holt Titel aus dem Lager als Teil des Ladenablaufs." src4="/img/video-store-manager-06-inventory-and-market-catalog.png" caption4="Inventar und Markt: Die Katalogansicht unterstützt das Durchsuchen, Kaufen und Verwalten von Filmtiteln." src5="/img/video-store-manager-06-store-operations-30-days.png" caption5="Ladenbetrieb über 30 Tage: Kundenaufkommen, Vermietungen, ausgeliehene Titel und überfällige Rückgaben." src6="/img/video-store-manager-07-customer-analytics-30-days.png" caption6="Kundenanalyse: Zufriedenheit, Wartezeit, Loyalität und wiederkehrende Kunden im Zeitverlauf." src7="/img/video-store-manager-08-employee-workload-30-days.png" caption7="Mitarbeiterauslastung: Leerlauf- und Arbeitszeit über den Verlauf der Simulation." src8="/img/video-store-manager-09-research-timeline-30-days.png" caption8="Forschungszeitleiste: Entdeckte Eigenschaften und Forschungsereignisse nach Tagen." >}}
+
+{{< article-series series="video-store-manager" >}}
+{{< /article-series >}}
+
 {{< tech-insight >}}
 **Technischer Überblick**
 Die Codebasis trennt Simulationslogik von der Darstellung, damit Wirtschaft, Personal, Inventar und Kundenverhalten wachsen können, ohne ein Netz aus Szenenreferenzen. Spielregeln liegen in reinem C# mit schmalen Service-Grenzen; Unity übernimmt Rendering, Input und die Pixel-Art-Oberfläche. Derselbe Kern läuft im Editor und in Headless-Integrationstests, die komplette Sessions programmatisch voranschreiben, sodass sich Fehler in Balancing und Abläufen eher finden, bevor man Builds von Hand durchspielt.
@@ -37,36 +42,45 @@ Die Codebasis trennt Simulationslogik von der Darstellung, damit Wirtschaft, Per
 
 ## Beruflicher Weg
 
-### Enterprise XR & Interface Engineering
-**2022 – 2024**
-Entwicklung von industriellen Monitoring-Anwendungen und XR-Systemen (VR/AR) im Consulting-Umfeld.
+### Technology & Strategy (T&S Engineering GmbH): Enterprise XR & Interface Engineering
+**11/2022 – 09/2024**
+Softwareentwicklung für industrielle Monitoring-Anwendungen und XR-Systeme (VR/AR) im Consulting-Umfeld.
 
 {{< tech-insight >}}
 **Architektur & Refactor**
 Mitwirkung am grundlegenden Redesign einer komplexen VR-Szene-Editing-Plattform. Dabei bin ich stärker in reines C#/.NET eingestiegen und habe auf eine Architektur hingearbeitet, die möglichst unabhängig von MonoBehaviour bleibt, um SOLID besser einzuhalten und den Code einfacher testbar und nachvollziehbar zu machen.
 {{< /tech-insight >}}
 
-### Indie-Games & Web-Tools (Gentleforge)
-**2021 – 2022**
-Programmierung und Game-Design für kommerzielle Releases und interne Tools.
+### Indie-Games & Web-Tools (Gentleforge GmbH)
+**01/2021 – 07/2022**
+Softwareentwicklung, Game-Design und Prototyping für kommerzielle Releases und interne Tools.
 
-* **Fairyfail (Steam):** Gameplay-Systeme und UI-Komponenten.
-* **Editor-Backend:** Entwurf und Implementierung eines Level Editor Backends mit Node.js für die Content-Verwaltung.
+* **Fairyfail (Steam):** Core-Gameplay-Systeme, UI-Komponenten und eigene Editor-Tools.
+* **Editor-Backend:** Entwurf und Implementierung eines RESTful-Node.js-Backends für Level-Serialisierung, Content-Verwaltung und Cloud-Speicher.
+* **Prototyping:** Entwicklung bewegungsgesteuerter Gamification-Prototypen mit dem Nuitrack SDK sowie interaktiver webbasierter Quiz-Anwendungen im Gesundheitsbereich mit Angular.
 
 {{< youtube 1cjGxvTlWjE >}}
+
+### Frontend-Entwicklung (MYNXG Services GmbH)
+**01/2019 – 12/2019**
+Entwurf und Entwicklung einer plattformübergreifenden IoT-Codebasis mit Nx-Monorepos für Angular-Web- und NativeScript-Mobile-Anwendungen.
 
 ---
 
 ## Hintergrund & Interaktive Wurzeln
 
-### Escape-Room-Logik (GG Productions / Portalstation)
+### Escape-Room-Logik (GG Productions GmbH / Portalstation)
 **2017 – 2020**
-Konzeption und Aufbau der technischen Infrastruktur für interaktive Logik-Rätsel in Düsseldorf.
+Technical Lead und Programmierer für die technische Infrastruktur interaktiver Logik-Rätsel und Escape Rooms in Düsseldorf.
 
 {{< tech-insight >}}
 **Embedded-Logik**
-Programmierung der Software für mikrocontrollerbasierte Rätsel-Komponenten (Arduino). Entwicklung eines zentralen Session-Management-Systems zur Koordination von Sensoren und Aktoren im Raum.
+Programmierung von C++-Firmware für Arduino-, ESP32- und AVR-basierte Rätsel-Komponenten. Entwicklung eines zentralen Unity/.NET-Session-Management-Systems mit Modbus-Hardwaresteuerung und RTSP-Videoüberwachung zur Koordination von Sensoren und Aktoren im Raum.
 {{< /tech-insight >}}
+
+### Ausbildung
+**2012 – 2017**
+B.Sc. Medien- und Kommunikationsinformatik an der Hochschule Rhein-Waal. Abschlussnote: 1,9.
 
 ---
 

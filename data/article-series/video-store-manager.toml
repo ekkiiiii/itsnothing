@@ -1,0 +1,6 @@
+title = "Video Store Manager Articles"
+
+[[items]]
+title = "Video Store Manager: A Testable Simulation in Unity"
+url = "/post/video-store-manager-introduction/"
+description = "project overview, architecture, and testing"

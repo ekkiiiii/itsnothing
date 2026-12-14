@@ -1,8 +1,8 @@
-+++
+﻿+++
 title = "Hello Visitor"
 date = "2020-07-30"
 author = "Jan-Erik"
-cover = "/img/no-image.png"
+cover = "/img/no-image.webp"
 description = "You have arrived at the origin."
 +++
 

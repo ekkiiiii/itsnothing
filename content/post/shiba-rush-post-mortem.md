@@ -1,9 +1,9 @@
-+++
+﻿+++
 title = "(Mini) Post Mortem: Shiba Rush"
 date = "2022-10-27"
 author = "Jan-Erik"
 description = "We were working on a game with cute dogs. Then we stopped working on that prototype, to start working on another game with cute dogs."
-cover = "/img/shiba-rush-screenshot-august-small.png"
+cover = "/img/shiba-rush-screenshot-august-small.webp"
 +++
 Yo, quick update about what I am currently working on with [@VeFroh](https://mobile.twitter.com/ArtVefroh)!
 

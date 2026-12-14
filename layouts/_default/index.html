@@ -37,6 +37,8 @@
 
         {{ if .Params.Cover }}
           <img src="{{ .Params.Cover | relURL }}" class="post-cover" alt="{{ .Title | plainify | default " " }}" />
+        {{ else if .Params.Preview }}
+          <img src="{{ .Params.Preview | relURL }}" class="post-cover" alt="{{ .Title | plainify | default " " }}" />
         {{ end }}
 
         <div class="post-content">

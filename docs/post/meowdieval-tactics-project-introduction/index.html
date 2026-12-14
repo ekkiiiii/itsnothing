@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <title>Meowdieval Tactics: Building a Tactical Autobattler :: It&#39;s Nothing — Jan-Erik&#39;s Blog</title>
+  
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Meowdieval Tactics is a team-built Unity project we&rsquo;ve been developing since July. It is still a work in progress, and this is a first look at the game and the areas I&rsquo;ve worked on.
+I contribute to both game design and programming. My main work in recent weeks has been Adventure Mode — designing it, building it, and creating the content pipelines for dialogues, quests, and full maps with hand-authored battles. I built the web-based editor that is used to author that content.
+" />
+<meta name="keywords" content="" />
+<meta name="robots" content="noodp" />
+<link rel="canonical" href="https://www.itsnothing.de/post/meowdieval-tactics-project-introduction/" />
+
+
+
+
+<link rel="stylesheet" href="https://www.itsnothing.de/assets/style.css">
+
+
+
+<link rel="stylesheet" href="https://www.itsnothing.de/style.css">
+
+
+
+  
+  
+
+
+
+
+
+<link rel="apple-touch-icon-precomposed" sizes="144x144" href="https://www.itsnothing.de/img/apple-touch-icon-144-precomposed.png">
+
+  <link rel="shortcut icon" href="https://www.itsnothing.de/img/favicon/orange.png">
+
+
+
+<meta name="twitter:card" content="summary" />
+
+<meta name="twitter:creator" content="Jan-Erik" />
+
+
+<meta property="og:locale" content="en" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Meowdieval Tactics: Building a Tactical Autobattler :: It&#39;s Nothing">
+<meta property="og:description" content="A first look at Meowdieval Tactics, and my work on Adventure Mode, the content pipelines behind it, and the web-based editor used to author them." />
+<meta property="og:url" content="https://www.itsnothing.de/post/meowdieval-tactics-project-introduction/" />
+<meta property="og:site_name" content="Meowdieval Tactics: Building a Tactical Autobattler" />
+
+  
+    <meta property="og:image" content="https://www.itsnothing.de/img/favicon/orange.png">
+  
+
+<meta property="og:image:width" content="2048">
+<meta property="og:image:height" content="1024">
+
+
+  <meta property="article:published_time" content="2026-10-28 00:00:00 &#43;0000 UTC" />
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body class="">
+
+
+<div class="container center headings--one-size">
+
+  <header class="header">
+  <div class="header__inner">
+    <div class="header__logo">
+      <a href="/" 
+   class="logo-link custom-logo ">
+  <div class="logo">
+    It&#39;s Nothing
+  </div>
+</a>
+
+    </div>
+    <div class="menu-trigger">menu</div>
+  </div>
+  <div class="header__sub-row">
+    
+      <nav class="menu">
+  <ul class="menu__inner">
+    
+      
+        
+          <li><a href="/portfolio/" class="custom-menu-link ">Portfolio</a></li>
+        
+      
+      
+    
+
+  </ul>
+</nav>
+
+
+    
+
+    
+  </div>
+</header>
+
+
+  <div class="content">
+    
+<div class="post post--meowdieval-tactics-project-introduction">
+  <h1 class="post-title">
+    <a href="https://www.itsnothing.de/post/meowdieval-tactics-project-introduction/">Meowdieval Tactics: Building a Tactical Autobattler</a></h1>
+  <div class="post-meta">
+    
+      <span class="post-date">
+        2026-10-28 
+      </span>
+    
+  </div>
+
+  
+
+  
+  <span class="post-tags">
+    
+    #<a href="https://www.itsnothing.de/tags/unity/">Unity</a>&nbsp;
+    
+    #<a href="https://www.itsnothing.de/tags/c#/">C#</a>&nbsp;
+    
+    #<a href="https://www.itsnothing.de/tags/game-design/">game design</a>&nbsp;
+    
+    #<a href="https://www.itsnothing.de/tags/backend/">backend</a>&nbsp;
+    
+  </span>
+  
+
+  
+  
+
+  
+    <div class="table-of-contents">
+      <h2>
+        
+          Table of Contents
+        
+      </h2>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-game-loop">The game loop</a></li>
+    <li><a href="#designing-adventure-mode">Designing Adventure Mode</a></li>
+    <li><a href="#content-pipelines">Content pipelines</a></li>
+    <li><a href="#the-web-based-editor">The web-based editor</a></li>
+    <li><a href="#ranked-backend">Ranked backend</a></li>
+    <li><a href="#whats-next">What&rsquo;s next</a></li>
+  </ul>
+</nav>
+    </div>
+  
+
+  <div class="post-content"><div>
+        <p><strong>Meowdieval Tactics</strong> is a team-built Unity project we&rsquo;ve been developing since July. It is still a work in progress, and this is a first look at the game and the areas I&rsquo;ve worked on.</p>
+<p>I contribute to both game design and programming. My main work in recent weeks has been Adventure Mode — designing it, building it, and creating the content pipelines for dialogues, quests, and full maps with hand-authored battles. I built the web-based editor that is used to author that content.</p>
+<video controls playsinline style="width: 100%; height: auto;">
+  <source src="/video/meowdieval/meowdieval-trailer.mp4" type="video/mp4">
+</video>
+<p><em>Trailer draft from the current build.</em></p>
+<h2 id="the-game-loop">The game loop<a href="#the-game-loop" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>Meowdieval Tactics is a tactical autobattler. You choose a faction, recruit a roster in the shop, and arrange it on your board before the units fight automatically. Between battles you return to the shop and adapt your formation.</p>
+<h2 id="designing-adventure-mode">Designing Adventure Mode<a href="#designing-adventure-mode" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>Adventure Mode is the directed, narrative mode we are building now. Its overview map connects battle nodes, quest nodes, and reward nodes between shops, so the route shapes which rewards—including unit upgrades—are available. Units can be permanently KO&rsquo;d and leave the grid, which changes the economy as the run goes on.</p>
+<p>The design goal is to move away from runs that are only about optimizing a grid, towards smaller, focused fights that can be authored deliberately. Hand-authored battles let us tune the systems in a controlled setting, and they let narrative and mechanics meet: a character, a quest, or a boss can carry a specific idea instead of a random modifier.</p>
+<p>The tension I find most interesting is between strategic planning and non-deterministic combat. The player commits to a plan, and then the fight resolves in a way that is not fully predictable. That is also the hardest part to design, because the plan has to stay meaningful without the outcome being fixed.</p>
+<p><img src="/video/meowdieval/adventure-journey.gif" alt="Adventure Mode journey across the overview map"></p>
+<h2 id="content-pipelines">Content pipelines<a href="#content-pipelines" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>Dialogues, quests, maps, and hand-authored battles all come from the same data. The editor writes a format the game consumes directly, so what gets authored is what ships. That keeps content and runtime from drifting apart, and it means a designer can iterate on a quest or a map without a code change.</p>
+<p>The pipelines are built around a few ideas:</p>
+<ul>
+<li><strong>One source of truth.</strong> Maps, quests, and dialogues are data, not scene wiring.</li>
+<li><strong>Hand-authored where it matters.</strong> Battles and maps can be placed deliberately instead of only generated.</li>
+<li><strong>Composable content.</strong> A quest references a dialogue, a map, and a battle setup without hard-coding any of them.</li>
+</ul>
+<p><img src="/video/meowdieval/adventure-quest-dialogue.gif" alt="Quest dialogue in Adventure Mode"></p>
+<h2 id="the-web-based-editor">The web-based editor<a href="#the-web-based-editor" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>The editor is a web app, so content can be authored without opening Unity. It exposes the same data the game reads: maps with nodes and encounters, quests with their dialogue and rewards, and hand-authored battle setups with a visible enemy grid.</p>
+<p>Building it meant treating the game&rsquo;s content format as the interface. The editor is not a separate tool that exports into the game; it writes the format the game already loads, which is what makes the pipeline short enough to iterate in.</p>
+<p><img src="/img/meowdieval/editor-adventure-map.webp" alt="Web-based editor for Adventure Mode maps"></p>
+<p><img src="/video/meowdieval/killcam-adventure-boss.gif" alt="Killcam from a hand-authored boss battle"></p>
+<h2 id="ranked-backend">Ranked backend<a href="#ranked-backend" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>Earlier in the project I built the REST backend for Ranked: identity, player data, saved boards, run results, and leaderboards. The Android client requests a Google Play Games Services server auth code, the desktop client obtains a Steam Web API ticket, and the backend verifies those platform credentials. The service runs in Neon Functions with Node.js and TypeScript and stores profiles, boards, and results in PostgreSQL. Ranked battles are asynchronous—the client plays against saved player boards rather than another player in real time.</p>
+<h2 id="whats-next">What&rsquo;s next<a href="#whats-next" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>The current work is on units, quests, and missions: the content that fills Adventure Mode. Units are being built out with their kits and upgrades, quests are being wired into the run, and missions are being authored in the editor with hand-placed battles. The next update will most likely be about exactly that—the roster, the quests, and the missions built with the editor.</p>
+
+      </div></div>
+
+  
+
+  
+
+
+  
+
+  
+  
+<div class="pagination">
+    <div class="pagination__title">
+        <span class="pagination__title-h">Read other posts</span>
+        <hr />
+    </div>
+    <div class="pagination__buttons">
+        
+        
+        <span class="button next">
+            <a href="https://www.itsnothing.de/post/video-store-manager-introduction/">
+                <span class="button__text">Video Store Manager: A Testable Simulation in Unity</span>
+                <span class="button__icon">→</span>
+            </a>
+        </span>
+        
+    </div>
+</div>
+
+  
+
+  
+
+</div>
+
+  </div>
+
+  
+    <footer class="footer">
+  <div class="footer__inner">
+    
+      <div class="copyright">
+        
+        <span>
+          <a href="/impressum">Impressum</a>
+          
+            | <a href="/about-this-site/">About this site</a>
+          
+            | <a href="/privacy/">Privacy Policy</a>
+          
+        </span>
+      </div>
+    </div>
+</footer>
+<script src="https://www.itsnothing.de/assets/main.js"></script>
+<script src="https://www.itsnothing.de/assets/prism.js"></script>
+<script src="/js/post-gallery.js"></script>
+
+
+
+
+
+  
+
+  
+</div>
+
+</body>
+</html>

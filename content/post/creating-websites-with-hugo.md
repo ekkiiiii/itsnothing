@@ -1,8 +1,8 @@
-+++
+﻿+++
 title = "Creating websites with hugo"
 date = "2020-08-19"
 author = "Jan-Erik"
-cover = "/img/hugo-ssg.png"
+cover = "/img/hugo-ssg.webp"
 description = "It's fun, fast and you don't have to worry about updating stuff all the time."
 tags = ['Hugo','Static Site Generator']
 +++

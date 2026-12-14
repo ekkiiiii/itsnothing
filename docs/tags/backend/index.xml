@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Backend on It&#39;s Nothing</title>
+    <link>https://www.itsnothing.de/tags/backend/</link>
+    <description>Recent content in Backend on It&#39;s Nothing</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Wed, 28 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://www.itsnothing.de/tags/backend/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Meowdieval Tactics: Building a Tactical Autobattler</title>
+      <link>https://www.itsnothing.de/post/meowdieval-tactics-project-introduction/</link>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>https://www.itsnothing.de/post/meowdieval-tactics-project-introduction/</guid>
+      <description>&lt;p&gt;&lt;strong&gt;Meowdieval Tactics&lt;/strong&gt; is a team-built Unity project we&amp;rsquo;ve been developing since July. It is still a work in progress, and this is a first look at the game and the areas I&amp;rsquo;ve worked on.&lt;/p&gt;&#xA;&lt;p&gt;I contribute to both game design and programming. My main work in recent weeks has been Adventure Mode — designing it, building it, and creating the content pipelines for dialogues, quests, and full maps with hand-authored battles. I built the web-based editor that is used to author that content.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

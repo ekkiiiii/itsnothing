@@ -1,9 +1,9 @@
-+++
+﻿+++
 title = "Matchpicks: Sports Picking Platform"
 date = "2026-02-01"
 author = "Jan-Erik"
 description = "A React-based web platform for creating and joining picking leagues across different sports."
-cover = "/img/matchpicks-picks-page.png"
+cover = "/img/matchpicks-picks-page.webp"
 
 [articleSeries]
 series = "matchpicks"
@@ -11,7 +11,7 @@ series = "matchpicks"
 
 Over the last months I've been working on **Matchpicks**, a web platform for creating and joining picking leagues around sports games.
 
-The core idea is simple: instead of being tied to a single big league or a single sport, Matchpicks is built to **support many small, custom leagues** – perfect for niche sports and tight‑knit communities.
+The core idea is simple: instead of being tied to a single big league or a single sport, Matchpicks is built to **support many small, custom leagues** â€“ perfect for niche sports and tightâ€‘knit communities.
 
 ## What it is
 
@@ -38,31 +38,31 @@ That sounds straightforward, but the interesting part is that the platform is me
 
 The screenshots below show the current state of the main flows I use most often.
 
-{{< figure position="center" src="/img/matchpicks-dashboard-overview.png" alt="Matchpicks dashboard showing active leagues and the number of picks still missing." caption="Dashboard overview: the main landing page for players, with active leagues and the number of picks still missing." >}}
+{{< figure position="center" src="/img/matchpicks-dashboard-overview.webp" alt="Matchpicks dashboard showing active leagues and the number of picks still missing." caption="Dashboard overview: the main landing page for players, with active leagues and the number of picks still missing." >}}
 
 ### League detail view
 
 This is the league workspace where players move between picks, standings, my picks, and settings.
 
-{{< figure position="center" src="/img/matchpicks-picks-page.png" alt="Matchpicks picks page showing the league workspace, navigation, and weekly picks." caption="Picks page: the main league workspace where players move between picks, standings, my picks, and settings." >}}
+{{< figure position="center" src="/img/matchpicks-picks-page.webp" alt="Matchpicks picks page showing the league workspace, navigation, and weekly picks." caption="Picks page: the main league workspace where players move between picks, standings, my picks, and settings." >}}
 
 ### League command center
 
 This is the operational view for keeping leagues moving.
 
-{{< figure position="center" src="/img/matchpicks-league-command-center.png" alt="Matchpicks league command center for reviewing progress and advancing a league week by week." caption="League command center: an admin-oriented overview for checking progress and moving each league forward week by week." >}}
+{{< figure position="center" src="/img/matchpicks-league-command-center.webp" alt="Matchpicks league command center for reviewing progress and advancing a league week by week." caption="League command center: an admin-oriented overview for checking progress and moving each league forward week by week." >}}
 
 ### Integrity dashboard
 
 This is where I review conflicting data and decide what to accept, flag, or dismiss.
 
-{{< figure position="center" src="/img/matchpicks-integrity-dashboard.png" alt="Matchpicks integrity dashboard for comparing data sources and resolving mismatches." caption="Integrity dashboard: a conflict review screen for comparing data sources and resolving mismatches." >}}
+{{< figure position="center" src="/img/matchpicks-integrity-dashboard.webp" alt="Matchpicks integrity dashboard for comparing data sources and resolving mismatches." caption="Integrity dashboard: a conflict review screen for comparing data sources and resolving mismatches." >}}
 
 ### Sports data management
 
 This is the section for managing leagues, seasons, schedules, results, and sync activity.
 
-{{< figure position="center" src="/img/matchpicks-sports-data-management.png" alt="Matchpicks sports data management screen for leagues, seasons, schedules, results, and sync activity." caption="Sports data management: the back-office area for leagues, seasons, schedules, results, scrapers, and activity logs." >}}
+{{< figure position="center" src="/img/matchpicks-sports-data-management.webp" alt="Matchpicks sports data management screen for leagues, seasons, schedules, results, and sync activity." caption="Sports data management: the back-office area for leagues, seasons, schedules, results, scrapers, and activity logs." >}}
 
 ## What I wanted from it
 

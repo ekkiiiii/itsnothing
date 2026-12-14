@@ -5,6 +5,11 @@ theme = "terminal"
 paginate = 3
 publishDir = "docs"
 
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
 [params]
   contentTypeName = "post"
   themeColor = "orange"

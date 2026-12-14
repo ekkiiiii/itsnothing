@@ -1,0 +1,11 @@
+﻿# build helper (lokal, nicht versionieren)
+hugo.zip
+hugo-bin/
+
+# Hugo
+.hugo_build.lock
+/public/
+/resources/_gen/
+
+# temporaere Capture-Vorschauen
+.tmp-meowdieval-preview/

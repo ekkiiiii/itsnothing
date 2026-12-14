@@ -1,8 +1,8 @@
-+++
+﻿+++
 title = "Revisiting old unity projects"
 date = "2020-08-20"
 author = "Jan-Erik"
-cover = "/img/revisiting-old-unity-projects.png"
+cover = "/img/revisiting-old-unity-projects.webp"
 description = "Time to check out some old projects and see what it takes to get them to build."
 tags = ['Unity','Game Dev']
 +++
@@ -10,7 +10,7 @@ tags = ['Unity','Game Dev']
 I have a bunch of old Unity projects lying around, mostly from gamejams. Instant learning, just looking at the menu for our 2016
 Ludum Dare Game "Potion Shift": Don't be too ambitious with announcing features/content, especially don't put them in your main menu:
 
-![Potion Shift Menu Screenshot](/img/potionshift_unity_game.PNG)
+![Potion Shift Menu Screenshot](/img/potionshift_unity_game.webp)
 Coming, Coming Soon... I don't think so :P
 
 From now on I'll just put things in blogposts that I can silently delete later to undo any unfulfilled announcements ;)

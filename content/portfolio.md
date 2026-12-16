@@ -2,7 +2,7 @@
 title: "Portfolio"
 date: 2026-03-09
 author: "Jan-Erik"
-description: "Jan-Erik BÃ¤hr is a software developer focused on React, TypeScript, Node.js, C#, Unity, architecture, and testing."
+description: "Jan-Erik Bähr is a software developer focused on React, TypeScript, Node.js, C#, Unity, architecture, and testing."
 aliases:
   - /about-me/
 ---
@@ -82,7 +82,7 @@ The codebase separates simulation logic from presentation so economy, staffing, 
 ## Professional Journey
 
 ### Technology & Strategy (T&S Engineering GmbH): Enterprise XR & Interface Engineering
-**11/2022 â€“ 09/2024**
+**11/2022 – 09/2024**
 Software development for industrial monitoring applications and XR systems (VR/AR) in a consulting environment.
 
 {{< tech-insight >}}
@@ -91,7 +91,7 @@ Helped redesign a complex VR scene-editing platform from the ground up. That wor
 {{< /tech-insight >}}
 
 ### Indie Games & Web Tools (Gentleforge GmbH)
-**01/2021 â€“ 07/2022**
+**01/2021 – 07/2022**
 Software development, game design, and prototyping for commercial releases and internal tools.
 
 * **Fairyfail (Steam):** Core gameplay systems, UI components, and custom editor tooling.
@@ -101,15 +101,15 @@ Software development, game design, and prototyping for commercial releases and i
 {{< youtube 1cjGxvTlWjE >}}
 
 ### Frontend Development (MYNXG Services GmbH)
-**01/2019 â€“ 12/2019**
+**01/2019 – 12/2019**
 Designed and developed a cross-platform IoT codebase using Nx monorepos for Angular web and NativeScript mobile applications.
 ---
 
 ## Background & Interactive Roots
 
 ### Escape Room Logic (GG Productions GmbH / Portalstation)
-**2017 â€“ 2020**
-Technical lead and programmer for the technical infrastructure behind interactive logic puzzles and escape rooms in DÃ¼sseldorf.
+**2017 – 2020**
+Technical lead and programmer for the technical infrastructure behind interactive logic puzzles and escape rooms in Düsseldorf.
 
 {{< tech-insight >}}
 **Embedded Logic**
@@ -117,7 +117,7 @@ Programmed C++ firmware for Arduino, ESP32, and AVR-based puzzle components. Dev
 {{< /tech-insight >}}
 
 ### Education
-**2012 â€“ 2017**
+**2012 – 2017**
 B.Sc. in Media and Communication Computer Science, Rhine-Waal University. Final grade: 1.9.
 
 ---

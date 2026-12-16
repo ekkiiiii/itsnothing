@@ -1,4 +1,3 @@
-{{ $m := .Page.Site.Params.matchpicks }}
 {{ $c := .Page.Site.Params.contact }}
 {{ $isGerman := eq .Page.Language.Lang "de" }}
 {{ $eyebrow := "" }}
@@ -6,7 +5,6 @@
 {{ $personal := "" }}
 {{ $focusLabel := "" }}
 {{ $focusText := "" }}
-{{ $demoLabel := "" }}
 {{ $emailLabel := "" }}
 {{ $featuredLabel := "" }}
 {{ $journeyLabel := "" }}
@@ -17,11 +15,10 @@
 
 {{ if $isGerman }}
   {{ $eyebrow = "Softwareentwickler · React / TypeScript · C# / Unity" }}
-  {{ $summary = "Ich bin Anwendungsentwickler mit Schwerpunkt auf C# und TypeScript. Mein Fokus liegt auf modernen Web-Plattformen mit React, Node.js und PostgreSQL sowie auf interaktiven 3D- und XR-Anwendungen in Unity." }}
+  {{ $summary = "Ich bin Anwendungsentwickler mit Schwerpunkt auf C# und TypeScript. Mein Fokus liegt auf interaktiven 3D- und XR-Anwendungen im Unity/C#/.NET-Umfeld sowie auf modernen Web-Plattformen mit Node.js." }}
   {{ $personal = "Mir ist wichtig, dass Software am Ende gerne und intuitiv genutzt wird. Technisch achte ich auf saubere Strukturen, arbeite mich schnell in neue Themen ein und setze Anforderungen direkt im Code um. Mehrjährige Erfahrung in kleinen, selbstorganisierten Teams hat dabei meinen Blick für Architektur, Tests und gute Arbeitsabläufe geprägt." }}
   {{ $focusLabel = "Aktueller Fokus" }}
   {{ $focusText = "React, TypeScript, Node.js, PostgreSQL, C#, Unity, Architektur und Tests" }}
-  {{ $demoLabel = $m.demoLabel | default "Matchpicks-Demo ausprobieren" }}
   {{ $emailLabel = "E-Mail schreiben" }}
   {{ $featuredLabel = "Aktuelle Projekte" }}
   {{ $journeyLabel = "Beruflicher Weg" }}
@@ -31,11 +28,10 @@
   {{ $archiveId = "game-jams-side-projects" }}
 {{ else }}
   {{ $eyebrow = "Software developer · React / TypeScript · C# / Unity" }}
-  {{ $summary = "I am a software developer with a focus on C# and TypeScript. I work mainly on modern web platforms with React, Node.js, and PostgreSQL, as well as interactive 3D and XR applications in Unity." }}
+  {{ $summary = "I am a software developer with a focus on C# and TypeScript. My focus is on interactive 3D and XR applications in the Unity/C#/.NET environment as well as modern web platforms with Node.js." }}
   {{ $personal = "I care about software being intuitive and pleasant to use. Technically, I value clean structures, get up to speed quickly in new areas, and turn requirements into code. Several years in small, self-organized teams have shaped how I think about architecture, testing, and practical ways of working." }}
   {{ $focusLabel = "Current focus" }}
   {{ $focusText = "React, TypeScript, Node.js, PostgreSQL, C#, Unity, architecture, and testing" }}
-  {{ $demoLabel = $m.demoLabel | default "Try the Matchpicks demo" }}
   {{ $emailLabel = "Email me" }}
   {{ $featuredLabel = "Featured projects" }}
   {{ $journeyLabel = "Professional journey" }}
@@ -60,11 +56,6 @@
     </div>
   </div>
   <div class="portfolio-hero__actions" aria-label="{{ if $isGerman }}Portfolio-Aktionen{{ else }}Portfolio actions{{ end }}">
-    {{ with $m.demoLaunchUrl }}
-    <a class="portfolio-button portfolio-button--primary" href="{{ . }}" rel="noopener" referrerpolicy="origin">
-      {{ $demoLabel }}
-    </a>
-    {{ end }}
     {{ with $c.emailEncoded }}
     <button
       type="button"

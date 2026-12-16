@@ -11,7 +11,7 @@ series = "matchpicks"
 
 Over the last months I've been working on **Matchpicks**, a web platform for creating and joining picking leagues around sports games.
 
-The core idea is simple: instead of being tied to a single big league or a single sport, Matchpicks is built to **support many small, custom leagues** â€“ perfect for niche sports and tightâ€‘knit communities.
+The core idea is simple: instead of being tied to a single big league or a single sport, Matchpicks is built to **support many small, custom leagues** – perfect for niche sports and tight‑knit communities.
 
 ## What it is
 

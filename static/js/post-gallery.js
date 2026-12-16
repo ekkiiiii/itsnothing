@@ -27,34 +27,40 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
-    function applyHeight(index) {
+    function measureCaption(cap) {
+      var cs = window.getComputedStyle(cap);
+      var range = document.createRange();
+      range.selectNodeContents(cap);
+      var textH = range.getBoundingClientRect().height;
+      var pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+      return Math.ceil(textH + pad);
+    }
+
+    function applyStableSize() {
       if (!isPortfolio || !track) return;
-      var item = items[index];
-      var cap = item ? item.querySelector('figcaption') : null;
-      if (cap) {
-        var cs = window.getComputedStyle(cap);
-        var range = document.createRange();
-        range.selectNodeContents(cap);
-        var textH = range.getBoundingClientRect().height;
-        var pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-        var capH = Math.max(44, Math.ceil(textH + pad));
-        gallery.style.setProperty('--gallery-caption-height', capH + 'px');
+      // Use the smallest image height so larger images scale down instead of
+      // making the gallery jump between slides.
+      var valid = mediaHeights.filter(function (h) { return h > 0; });
+      if (valid.length) {
+        var h = Math.min.apply(null, valid);
+        var capped = Math.max(160, Math.min(h, 620));
+        gallery.style.setProperty('--gallery-media-height', capped + 'px');
       }
-      var h = mediaHeights[index];
-      if (!h || h <= 0) {
-        gallery.style.removeProperty('--gallery-media-height');
-        return;
+      var capMax = 0;
+      items.forEach(function (item) {
+        var cap = item.querySelector('figcaption');
+        if (cap) capMax = Math.max(capMax, measureCaption(cap));
+      });
+      if (capMax > 0) {
+        gallery.style.setProperty('--gallery-caption-height', Math.max(44, capMax) + 'px');
       }
-      // keep the image fully visible (no letterbox gap) within sane bounds
-      var capped = Math.max(160, Math.min(h, 620));
-      gallery.style.setProperty('--gallery-media-height', capped + 'px');
     }
 
     function recalcHeight() {
       if (!track) return;
       if (isPortfolio) {
         measureHeights();
-        applyHeight(current);
+        applyStableSize();
         return;
       }
       var max = 0;
@@ -119,7 +125,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       current = nextIndex;
-      applyHeight(current);
 
       if (prevBtn) prevBtn.style.display = nextIndex === 0 ? 'none' : '';
       if (nextBtn) nextBtn.style.display = nextIndex === items.length - 1 ? 'none' : '';

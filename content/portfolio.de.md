@@ -85,9 +85,7 @@ Entwurf und Entwicklung einer plattformübergreifenden IoT-Codebasis mit Nx-Mono
 
 ---
 
-## Hintergrund & Interaktive Wurzeln
-
-### Escape-Room-Logik (GG Productions GmbH / Portalstation)
+### Escape Room Design und Produktion (GG Productions GmbH / Portalstation)
 **2017 – 2020**
 Technical Lead und Programmierer für die technische Infrastruktur interaktiver Logik-Rätsel und Escape Rooms in Düsseldorf.
 

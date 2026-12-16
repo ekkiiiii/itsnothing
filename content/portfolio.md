@@ -105,9 +105,7 @@ Software development, game design, and prototyping for commercial releases and i
 Designed and developed a cross-platform IoT codebase using Nx monorepos for Angular web and NativeScript mobile applications.
 ---
 
-## Background & Interactive Roots
-
-### Escape Room Logic (GG Productions GmbH / Portalstation)
+### Escape Room Design and Production (GG Productions GmbH / Portalstation)
 **2017 – 2020**
 Technical lead and programmer for the technical infrastructure behind interactive logic puzzles and escape rooms in Düsseldorf.
 

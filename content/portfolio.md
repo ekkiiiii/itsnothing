@@ -103,6 +103,7 @@ Software development, game design, and prototyping for commercial releases and i
 ### Frontend Development (MYNXG Services GmbH)
 **01/2019 – 12/2019**
 Designed and developed a cross-platform IoT codebase using Nx monorepos for Angular web and NativeScript mobile applications.
+
 ---
 
 ### Escape Room Design and Production (GG Productions GmbH / Portalstation)

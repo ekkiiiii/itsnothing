@@ -29,6 +29,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function applyHeight(index) {
       if (!isPortfolio || !track) return;
+      var item = items[index];
+      var cap = item ? item.querySelector('figcaption') : null;
+      if (cap) {
+        var cs = window.getComputedStyle(cap);
+        var range = document.createRange();
+        range.selectNodeContents(cap);
+        var textH = range.getBoundingClientRect().height;
+        var pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+        var capH = Math.max(44, Math.ceil(textH + pad));
+        gallery.style.setProperty('--gallery-caption-height', capH + 'px');
+      }
       var h = mediaHeights[index];
       if (!h || h <= 0) {
         gallery.style.removeProperty('--gallery-media-height');

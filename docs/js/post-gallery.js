@@ -12,10 +12,40 @@ document.addEventListener('DOMContentLoaded', function () {
     var nextBtn = gallery.querySelector('[data-gallery-next]');
     var isPortfolio = gallery.classList.contains('post-gallery--portfolio');
     var transitionMs = 260;
+    var mediaHeights = [];
+
+    function measureHeights() {
+      mediaHeights = [];
+      items.forEach(function (item) {
+        var img = item.querySelector('img');
+        if (!img || !img.naturalWidth || !img.naturalHeight) {
+          mediaHeights.push(0);
+          return;
+        }
+        var width = (track && track.clientWidth) || img.clientWidth || img.naturalWidth;
+        mediaHeights.push(Math.round(width * (img.naturalHeight / img.naturalWidth)));
+      });
+    }
+
+    function applyHeight(index) {
+      if (!isPortfolio || !track) return;
+      var h = mediaHeights[index];
+      if (!h || h <= 0) {
+        gallery.style.removeProperty('--gallery-media-height');
+        return;
+      }
+      // keep the image fully visible (no letterbox gap) within sane bounds
+      var capped = Math.max(160, Math.min(h, 620));
+      gallery.style.setProperty('--gallery-media-height', capped + 'px');
+    }
 
     function recalcHeight() {
-      if (isPortfolio) return;
       if (!track) return;
+      if (isPortfolio) {
+        measureHeights();
+        applyHeight(current);
+        return;
+      }
       var max = 0;
       items.forEach(function (item) {
         var img = item.querySelector('img');
@@ -28,11 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (h > max) max = h;
       });
       if (max > 0) {
-        if (isPortfolio) {
-          gallery.style.setProperty('--gallery-media-height', Math.round(max) + 'px');
-        } else {
-          track.style.minHeight = Math.round(max) + 'px';
-        }
+        track.style.minHeight = Math.round(max) + 'px';
       }
     }
 
@@ -82,6 +108,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       current = nextIndex;
+      applyHeight(current);
 
       if (prevBtn) prevBtn.style.display = nextIndex === 0 ? 'none' : '';
       if (nextBtn) nextBtn.style.display = nextIndex === items.length - 1 ? 'none' : '';
@@ -130,9 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     window.addEventListener('resize', function () {
-      if (!isPortfolio) {
-        recalcHeight();
-      }
+      recalcHeight();
     });
 
     update(current, false);
